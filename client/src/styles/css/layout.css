@@ -1,0 +1,1197 @@
+@charset "UTF-8";
+:root body {
+  padding: 0.3rem;
+  position: relative;
+}
+:root body * a {
+  text-decoration: none;
+}
+
+.effect_font {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-left: 0.5rem;
+  color: #c89131;
+}
+
+.btn_wide {
+  background-color: #baa56a;
+  color: #fff;
+  border-color: #baa56a;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 6px 0;
+  min-width: 100%;
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+
+.btn_wide_gray {
+  background-color: #e5e2d7;
+  color: #fff;
+  border-color: #baa56a;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 6px 0;
+  min-width: 100%;
+}
+
+.app-header {
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+.app-header .logo {
+  height: 43px;
+  border-bottom: 2px solid rgba(243, 223, 181, 0.5647058824);
+  box-shadow: none;
+  display: flex;
+  outline: none;
+  position: relative;
+  justify-content: space-between;
+  border: none;
+}
+.app-header .logo img {
+  height: auto;
+  margin-left: 0.3rem;
+}
+.app-header .login-box {
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+  padding: 0.2rem;
+}
+.app-header .login-box button {
+  border: none;
+  border-radius: 4px;
+  background: none;
+  padding: 8px 8px;
+  color: #b79137;
+  font-weight: 700;
+}
+.app-header .login-box button:hover {
+  background: #caa24a;
+  color: #fffef3;
+}
+.app-header div .search-box {
+  border-bottom: 3px solid #f1d68c;
+  width: 56%;
+  margin: 2rem auto;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+}
+.app-header div .search-box .search-input {
+  border: none;
+  height: 40px;
+  line-height: 40px;
+  outline: none;
+  padding: 0 12px;
+  box-sizing: border-box;
+  display: block;
+  text-align: left;
+  font-size: 1rem;
+  width: 100%;
+  text-overflow: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.app-header div .search-box .search-input::-moz-placeholder {
+  opacity: 0.5;
+  color: #b79137;
+  width: auto;
+  font-size: 1.1rem;
+}
+.app-header div .search-box .search-input::placeholder {
+  opacity: 0.5;
+  color: #b79137;
+  width: auto;
+  font-size: 1.1rem;
+}
+.app-header div .search-box .search-input:hover {
+  border-color: #baa56a;
+  border: none;
+}
+.app-header div .search-box .icon-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+}
+
+/* 검색창 반응형 적용 */
+@media (max-width: 560px) {
+  .app-header div .search-box {
+    width: 76%; /* ✅ 모바일에서 검색창 너비 키우기 */
+  }
+  .app-header div .search-box .search-input {
+    /* ✅ 모바일에서 placeholder 숨기기 */
+    /* 크로스브라우저 */
+    /* 구 FF */
+    /* FF */
+  }
+  .app-header div .search-box .search-input::-moz-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::-webkit-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input:-ms-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::-ms-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input:-moz-placeholder {
+    color: transparent;
+    opacity: 1;
+  }
+  .app-header div .search-box .search-input::-moz-placeholder {
+    color: transparent;
+    opacity: 1;
+  }
+}
+@media (max-width: 660px) {
+  .app-header div .search-box .search-input {
+    /* ✅ 모바일에서 placeholder 숨기기 */
+    /* 크로스브라우저 */
+    /* 구 FF */
+    /* FF */
+  }
+  .app-header div .search-box .search-input::-moz-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::-webkit-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input:-ms-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input::-ms-input-placeholder {
+    color: transparent;
+  }
+  .app-header div .search-box .search-input:-moz-placeholder {
+    color: transparent;
+    opacity: 1;
+  }
+  .app-header div .search-box .search-input::-moz-placeholder {
+    color: transparent;
+    opacity: 1;
+  }
+}
+/* 메인페이지  리스트 래퍼: 모바일 1열 → 점차 열 확장 */
+.main-page {
+  margin-top: 5rem;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 2.8rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 560px) {
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .product-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 카드 */
+.product-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  outline: none;
+}
+.product-item:hover, .product-item:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* 썸네일: 상단 풀폭 */
+.item-thumb img {
+  width: 100%;
+  height: 200px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  display: block;
+}
+@media (min-width: 560px) {
+  .item-thumb img {
+    height: 180px;
+  }
+}
+
+/* 내용 */
+.item-body {
+  padding: 12px 14px 14px;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.item-category {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.item-seller {
+  display: none;
+}
+
+.item-title {
+  margin: 6px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* 2줄 말줄임을 원하면 아래로 변경
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  */
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.item-price {
+  font-weight: 800;
+  color: #10b981;
+  font-size: 15px;
+}
+
+.item-state {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.search-page path.domain {
+  border: 1px solid #000;
+  width: 100%;
+}
+
+.formContainer {
+  max-width: 400px;
+  margin: 50px auto;
+}
+
+.inputField {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.submitButton {
+  padding: 10px 20px;
+}
+
+/* 상품 목록 전체 컨테이너 */
+.productContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 각 상품을 감싸는 카드 스타일 */
+.productCard {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 280px;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* 카드에 마우스 올리면 효과 */
+  /* 카드 이미지 */
+  /* 상품 제목 */
+  /* 상품 가격 */
+  /* 카드 하단에 세부 정보 */
+  /* 버튼 스타일 */
+}
+.productCard:hover {
+  transform: translateY(-5px); /* 약간 떠 보이게 */
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2); /* 더 강한 그림자 */
+}
+.productCard img {
+  width: 100%;
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 10px;
+}
+.productCard h3 {
+  font-size: 18px;
+  color: #333;
+  margin: 15px 0 10px;
+}
+.productCard .price {
+  font-size: 16px;
+  color: #4caf50;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.productCard .details {
+  font-size: 14px;
+  color: #777;
+}
+.productCard .viewBtn {
+  background-color: #3498db;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  margin-top: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.productCard .viewBtn:hover {
+  background-color: #2980b9;
+}
+
+/* ==== ===== 회원가입 페이지 ===== ======= */
+/* 색상 토큰 (팔레트) */
+/* 반응형 분기 */
+.signup-page {
+  min-height: 100vh;
+  background: #fffaec;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.signup-page .signup-card {
+  width: 100%;
+  max-width: 680px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .signup-page .signup-card {
+    padding: 28px 32px;
+  }
+}
+.signup-page .signup-card .title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #dbb653;
+}
+@media (min-width: 768px) {
+  .signup-page .signup-card .title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+}
+.signup-page .signup-card .signup-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  /* 2열 레이아웃에서 단일 폭이 필요한 요소는 span 2 */
+  /* 버튼 */
+}
+@media (min-width: 768px) {
+  .signup-page .signup-card .signup-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+  }
+}
+.signup-page .signup-card .signup-form .field {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  /* 이메일/코드 입력행: 입력 + 버튼 인라인 */
+}
+.signup-page .signup-card .signup-form .field label {
+  font-size: 13px;
+  color: #6b7280;
+}
+.signup-page .signup-card .signup-form .field input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-size: 14px;
+  background: #fff;
+}
+.signup-page .signup-card .signup-form .field input:focus {
+  border-color: rgba(186, 165, 106, 0.7);
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.signup-page .signup-card .signup-form .field input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+.signup-page .signup-card .signup-form .field input::-moz-placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+.signup-page .signup-card .signup-form .field input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+.signup-page .signup-card .signup-form .field.field-email .email-row,
+.signup-page .signup-card .signup-form .field.field-email .code-row, .signup-page .signup-card .signup-form .field.field-code .email-row,
+.signup-page .signup-card .signup-form .field.field-code .code-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .signup-page .signup-card .signup-form .field.field-email .email-row,
+  .signup-page .signup-card .signup-form .field.field-email .code-row, .signup-page .signup-card .signup-form .field.field-code .email-row,
+  .signup-page .signup-card .signup-form .field.field-code .code-row {
+    gap: 10px;
+  }
+}
+.signup-page .signup-card .signup-form .field.field-email .email-row .btn,
+.signup-page .signup-card .signup-form .field.field-email .code-row .btn, .signup-page .signup-card .signup-form .field.field-code .email-row .btn,
+.signup-page .signup-card .signup-form .field.field-code .code-row .btn {
+  height: 42px;
+  padding: 0 12px;
+}
+@media (min-width: 768px) {
+  .signup-page .signup-card .signup-form .field-email,
+  .signup-page .signup-card .signup-form .field-code,
+  .signup-page .signup-card .signup-form .verified,
+  .signup-page .signup-card .signup-form .actions {
+    grid-column: 1/span 2;
+  }
+}
+.signup-page .signup-card .signup-form .verified {
+  margin: 4px 0 0;
+  color: #16a34a;
+  font-weight: 700;
+  font-size: 14px;
+}
+.signup-page .signup-card .signup-form .actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+}
+.signup-page .signup-card .signup-form .btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  height: 44px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.signup-page .signup-card .signup-form .btn.secondary {
+  background: #f3f4f6;
+  color: #111827;
+}
+.signup-page .signup-card .signup-form .btn.secondary:hover {
+  background: #e5e7eb;
+}
+.signup-page .signup-card .signup-form .btn.primary {
+  background: #baa56a;
+  color: #fff;
+}
+.signup-page .signup-card .signup-form .btn.primary:hover {
+  background: #dbb653;
+}
+.signup-page .signup-card .signup-form .btn.submit {
+  min-width: 140px;
+  background: #baa56a;
+  color: #fff;
+}
+.signup-page .signup-card .signup-form .btn.submit:hover {
+  background: #dbb653;
+}
+.signup-page .signup-card .signup-form .btn.submit:disabled {
+  background: #dbb653;
+  cursor: not-allowed;
+}
+
+/* ===== 로그인 페이지 ===== */
+.login-page {
+  min-height: 100vh;
+  background: #fffaec;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.login-page .login-card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .login-page .login-card {
+    padding: 28px 32px;
+  }
+}
+.login-page .login-card .title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #dbb653;
+}
+@media (min-width: 768px) {
+  .login-page .login-card .title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+}
+.login-page .login-card .login-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.login-page .login-card .login-form .field {
+  display: grid;
+  gap: 8px;
+}
+.login-page .login-card .login-form .field label {
+  font-size: 13px;
+  color: #807b6b;
+}
+.login-page .login-card .login-form .field input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.login-page .login-card .login-form .field input:focus {
+  border-color: rgba(186, 165, 106, 0.7);
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.login-page .login-card .login-form .field input::-moz-placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+.login-page .login-card .login-form .field input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+.login-page .login-card .login-form .error {
+  margin: 2px 0 0;
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 13px;
+}
+.login-page .login-card .login-form .actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+.login-page .login-card .login-form .actions .btn.submit {
+  min-width: 120px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #baa56a;
+  color: #fff;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.login-page .login-card .login-form .actions .btn.submit:hover {
+  background: #dbb653;
+}
+.login-page .login-card .login-form .actions .btn.submit:disabled {
+  background: #dbb653;
+  cursor: not-allowed;
+}
+.login-page .login-card .meta {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: #374151;
+}
+.login-page .login-card .meta .link {
+  color: #dbb653;
+  font-weight: 700;
+  text-decoration: none;
+}
+.login-page .login-card .meta .link:hover {
+  text-decoration: underline;
+}
+
+/* ---- 로그인 페이지 끝 ---------*/
+/* ===== 상품 상세 페이지 ===== */
+.product-page {
+  padding: 24px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.product-page.loading, .product-page.empty {
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+}
+.product-page .product-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .product-page .product-hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+}
+.product-page .product-media {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 8px;
+}
+.product-page .product-media img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.product-page .product-info .title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+@media (min-width: 768px) {
+  .product-page .product-info .title {
+    font-size: 24px;
+  }
+}
+.product-page .product-info .price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.product-page .product-info .price-row .price {
+  font-size: 22px;
+  font-weight: 900;
+  color: #10b981;
+}
+.product-page .product-info .price-row .state {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.product-page .product-info .meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .product-page .product-info .meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.product-page .product-info .meta li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+.product-page .product-info .meta li strong {
+  color: #6b7280;
+  font-size: 13px;
+}
+.product-page .product-info .meta li span {
+  color: #111827;
+  font-weight: 600;
+}
+.product-page .product-info .meta li .seller-link {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #374943;
+  -moz-text-align-last: left;
+       text-align-last: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+.product-page .product-info .meta li .seller-link:hover {
+  color: #10b981;
+}
+.product-page .product-info .desc {
+  margin-top: 6px;
+}
+.product-page .product-info .desc strong {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.product-page .product-info .desc p {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.6;
+  color: #374151;
+  white-space: pre-wrap;
+}
+.product-page .product-info .actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.product-page .product-info .actions .btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.product-page .product-info .actions .btn.outline {
+  background: #fff;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+.product-page .product-info .actions .btn.outline:hover {
+  border-color: rgba(17, 24, 39, 0.2);
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
+}
+.product-page .product-info .actions .btn.primary {
+  background: #baa56a;
+  color: #fff;
+}
+.product-page .product-info .actions .btn.primary:hover {
+  background: #dbb653;
+}
+
+/* ===== ListPage 전용 보강 ===== */
+.list-page {
+  /* 리스트 페이지에서는 판매자 표시 보이도록 */
+}
+.list-page .result-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.list-page .result-header .result-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.list-page .result-header .result-title .result-mode {
+  color: #555;
+}
+.list-page .result-header .vision-badge {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 4px;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.list-page .result-header .vision-badge .vision-thumb {
+  width: 40px;
+  height: 40px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+.list-page .keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.list-page .keyword-chips .chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #f3f4f6;
+  color: #374151;
+}
+.list-page .empty-state {
+  padding: 40px 12px;
+  text-align: center;
+  color: #6b7280;
+  border: 1px dashed #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+.list-page .item-seller {
+  display: none;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 마이페이지 */
+.mypage {
+  padding: 2rem 2rem;
+  height: 100vh;
+  background: #fffaec;
+  /* 레이아웃: 모바일 1열 → 태블릿부터 좌 탭 / 우 패널 2열 */
+  /* 탭 영역: 모바일은 가로 바, 태블릿 이상은 세로 리스트 */
+  /* 콘텐츠 패널 */
+}
+.mypage .mypage-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mypage .mypage-header {
+  margin-bottom: 16px;
+}
+.mypage .mypage-header .title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+}
+.mypage .mypage-header .subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+@media (min-width: 768px) {
+  .mypage .mypage-header {
+    margin-bottom: 20px;
+  }
+  .mypage .mypage-header .title {
+    font-size: 24px;
+  }
+}
+.mypage .mypage-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 768px) {
+  .mypage .mypage-layout {
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+  }
+}
+.mypage .tabs {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px;
+}
+@media (min-width: 768px) {
+  .mypage .tabs {
+    grid-auto-flow: row;
+    align-content: start;
+    position: sticky;
+    top: 12px; /* 헤더 밑에 고정 느낌 */
+  }
+}
+.mypage .tabs .tab {
+  border: 1px solid transparent;
+  background: #f9fafb;
+  color: #374151;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mypage .tabs .tab:hover {
+  background: #f3f4f6;
+}
+.mypage .tabs .tab.is-active, .mypage .tabs .tab[aria-selected=true] {
+  background: #baa56a;
+  color: #fff;
+  border-color: #baa56a;
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.mypage .panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  /* 패널 내부에 테이블/리스트/폼이 들어오는 경우 여백 보강 */
+  /* 카드/폼 공통 톤(옵션) */
+  /* 입력/버튼 통일감(옵션) */
+}
+@media (min-width: 768px) {
+  .mypage .panel {
+    padding: 20px;
+  }
+}
+.mypage .panel > * + * {
+  margin-top: 12px;
+}
+.mypage .panel .card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.mypage .panel input,
+.mypage .panel select,
+.mypage .panel textarea {
+  width: 96%;
+  margin: 6px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mypage .panel input:focus,
+.mypage .panel select:focus,
+.mypage .panel textarea:focus {
+  border-color: rgba(186, 165, 106, 0.7);
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.mypage .panel .btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mypage .panel .btn.primary {
+  background: #baa56a;
+  color: #fff;
+}
+.mypage .panel .btn.primary:hover {
+  background: #dbb653;
+}
+.mypage .panel .btn.outline {
+  background: #fff;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+.mypage .panel .btn.outline:hover {
+  border-color: rgba(17, 24, 39, 0.2);
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
+}
+
+/* ===== 등록 페이지 (반응형) ===== */
+.registration-page {
+  padding: 24px 16px;
+  background: #fffaec;
+  /* 모바일 1열 → 태블릿 이상 2열 (이미지 업로드 필드는 2칸 차지) */
+}
+.registration-page .reg-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.registration-page .reg-header {
+  margin-bottom: 16px;
+}
+.registration-page .reg-header .title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+}
+.registration-page .reg-header .need-login {
+  margin: 6px 0 0;
+  color: #d00;
+  font-size: 14px;
+}
+@media (min-width: 768px) {
+  .registration-page .reg-header {
+    margin-bottom: 20px;
+  }
+  .registration-page .reg-header .title {
+    font-size: 24px;
+  }
+}
+.registration-page .reg-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .registration-page .reg-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+  }
+}
+.registration-page .reg-form .field {
+  display: grid;
+  gap: 8px;
+  /* 파일 필드는 넓게 */
+}
+.registration-page .reg-form .field label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+.registration-page .reg-form .field .categories {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.registration-page .reg-form .field input[type=text],
+.registration-page .reg-form .field input[type=number] {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.registration-page .reg-form .field input[type=text]:focus,
+.registration-page .reg-form .field input[type=number]:focus {
+  border-color: rgba(186, 165, 106, 0.7);
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.registration-page .reg-form .field input[type=text]::-moz-placeholder, .registration-page .reg-form .field input[type=number]::-moz-placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+.registration-page .reg-form .field input[type=text]::placeholder,
+.registration-page .reg-form .field input[type=number]::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .registration-page .reg-form .field.file-field {
+    grid-column: 1/span 2;
+  }
+}
+.registration-page .reg-form .field.file-field .preview {
+  margin-top: 8px;
+}
+.registration-page .reg-form .field.file-field .preview .hint {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+.registration-page .reg-form .field.file-field .preview img {
+  height: 180px;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  display: block;
+}
+@media (min-width: 768px) {
+  .registration-page .reg-form .field.file-field .preview img {
+    height: 220px;
+  }
+}
+@media (min-width: 768px) {
+  .registration-page .reg-form .actions {
+    grid-column: 1/span 2;
+  }
+}
+.registration-page .reg-form .actions .btn_wide {
+  min-width: 100%;
+}
+.registration-page .message {
+  margin-top: 12px;
+  color: #374151;
+}
+.registration-page .result.card {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+}
+.registration-page .result.card .title-sm {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #baa56a;
+}
+.registration-page .result.card .keywords {
+  margin-top: 8px;
+}
+.registration-page .result.card .keywords .text {
+  white-space: pre-wrap;
+}

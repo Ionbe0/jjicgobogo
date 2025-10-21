@@ -1,0 +1,1324 @@
+:root {
+  body {
+    padding: 0.3rem;
+    position: relative;
+    *a {
+      text-decoration: none;
+    }
+  }
+}
+
+// --------- 공통 (전역 스타일 ) ----------
+.effect_font {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-left: 0.5rem;
+  color: #c89131;
+}
+.btn_wide {
+  background-color: #baa56a;
+  color: #fff;
+  border-color: #baa56a;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 6px 0;
+  min-width: 100%;
+  box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+.btn_wide_gray {
+  background-color: #e5e2d7;
+  color: #fff;
+  border-color: #baa56a;
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 6px 0;
+  min-width: 100%;
+  //box-shadow: 0 0 0 3px rgba(186, 165, 106, 0.15);
+}
+//---------------
+//   헤 더 디 자 인  ----------------------
+.app-header {
+  width: 100vw;
+
+  display: flex;
+  flex-direction: column;
+
+  .logo {
+    height: 43px;
+    border-bottom: 2px solid #f3dfb590;
+    box-shadow: none;
+    display: flex;
+    outline: none;
+    position: relative;
+
+    justify-content: space-between;
+    border: none;
+
+    img {
+      height: auto;
+      margin-left: 0.3rem;
+    }
+  }
+  .login-box {
+    display: flex;
+    align-items: center;
+    margin-right: 0.5rem;
+    padding: 0.2rem;
+
+    button {
+      border: none;
+      border-radius: 4px;
+      background: none;
+      padding: 8px 8px;
+      color: #b79137;
+
+      font-weight: 700;
+      &:hover {
+        background: #caa24a;
+        color: #fffef3;
+      }
+    }
+  }
+  div {
+    .search-box {
+      border-bottom: 3px solid #f1d68c;
+      width: 56%;
+      margin: 2rem auto;
+      display: flex;
+      align-content: center;
+      justify-content: center;
+      border-radius: 0.35rem;
+
+      .search-input {
+        border: none;
+        height: 40px;
+        line-height: 40px;
+        outline: none;
+        padding: 0 12px;
+
+        box-sizing: border-box;
+        display: block;
+        text-align: left;
+        font-size: 1rem;
+
+        width: 100%;
+        text-overflow: none;
+        white-space: nowrap;
+        overflow: hidden;
+
+        &::placeholder {
+          opacity: 0.5;
+          color: #b79137;
+          width: auto;
+          font-size: 1.1rem;
+        }
+        &:hover {
+          border-color: #baa56a;
+          border: none;
+        }
+      }
+      .icon-button {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+/* 검색창 반응형 적용 */
+@media (max-width: 560px) {
+  .app-header {
+    div {
+      .search-box {
+        width: 76%; /* ✅ 모바일에서 검색창 너비 키우기 */
+
+        .search-input {
+          /* ✅ 모바일에서 placeholder 숨기기 */
+          &::placeholder {
+            color: transparent;
+          }
+          /* 크로스브라우저 */
+          &::-webkit-input-placeholder {
+            color: transparent;
+          }
+          &:-ms-input-placeholder {
+            color: transparent;
+          }
+          &::-ms-input-placeholder {
+            color: transparent;
+          }
+          &:-moz-placeholder {
+            color: transparent;
+            opacity: 1;
+          } /* 구 FF */
+          &::-moz-placeholder {
+            color: transparent;
+            opacity: 1;
+          } /* FF */
+        }
+      }
+    }
+  }
+}
+@media (max-width: 660px) {
+  .app-header {
+    div {
+      .search-box {
+        .search-input {
+          /* ✅ 모바일에서 placeholder 숨기기 */
+          &::placeholder {
+            color: transparent;
+          }
+          /* 크로스브라우저 */
+          &::-webkit-input-placeholder {
+            color: transparent;
+          }
+          &:-ms-input-placeholder {
+            color: transparent;
+          }
+          &::-ms-input-placeholder {
+            color: transparent;
+          }
+          &:-moz-placeholder {
+            color: transparent;
+            opacity: 1;
+          } /* 구 FF */
+          &::-moz-placeholder {
+            color: transparent;
+            opacity: 1;
+          } /* FF */
+        }
+      }
+    }
+  }
+}
+
+//------ 헤 더. 끝 -----------------
+//-----
+/* 메인페이지  리스트 래퍼: 모바일 1열 → 점차 열 확장 */
+.main-page {
+  margin-top: 5rem;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 2.8rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  @media (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 카드 */
+.product-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* 썸네일: 상단 풀폭 */
+.item-thumb img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+
+  @media (min-width: 560px) {
+    height: 180px;
+  }
+}
+
+/* 내용 */
+.item-body {
+  padding: 12px 14px 14px;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.item-category {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.item-seller {
+  display: none;
+  // color: #2563eb;
+  // font-size: 0.8rem;
+  // font-weight: 600;
+  // text-decoration: none;
+  // cursor: pointer;
+}
+
+.item-title {
+  margin: 6px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  /* 2줄 말줄임을 원하면 아래로 변경
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  */
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.item-price {
+  font-weight: 800;
+  color: #10b981;
+  font-size: 15px;
+}
+
+.item-state {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+// -------검색 박스 ---------------
+
+.search-page {
+  path.domain {
+    border: 1px solid #000;
+    width: 100%;
+  }
+}
+
+// ------------------
+
+.formContainer {
+  max-width: 400px;
+  margin: 50px auto;
+}
+
+.inputField {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.submitButton {
+  padding: 10px 20px;
+}
+
+/* 상품 목록 전체 컨테이너 */
+.productContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 각 상품을 감싸는 카드 스타일 */
+.productCard {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 280px;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  /* 카드에 마우스 올리면 효과 */
+  &:hover {
+    transform: translateY(-5px); /* 약간 떠 보이게 */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2); /* 더 강한 그림자 */
+  }
+
+  /* 카드 이미지 */
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  /* 상품 제목 */
+  h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 15px 0 10px;
+  }
+
+  /* 상품 가격 */
+  .price {
+    font-size: 16px;
+    color: #4caf50;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  /* 카드 하단에 세부 정보 */
+  .details {
+    font-size: 14px;
+    color: #777;
+  }
+
+  /* 버튼 스타일 */
+  .viewBtn {
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 10px;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      background-color: #2980b9;
+    }
+  }
+}
+
+.main-page {
+  label {
+  }
+}
+
+/* ==== ===== 회원가입 페이지 ===== ======= */
+
+/* 색상 토큰 (팔레트) */
+$brand: #baa56a;
+$brand-deep: #dbb653;
+$brand-bg-light: #fffaec;
+$accent: #00b894;
+$muted: #6b7280;
+$line: #e5e7eb;
+$danger: #ef4444;
+
+/* 반응형 분기 */
+$sm: 560px;
+$md: 768px;
+
+.signup-page {
+  min-height: 100vh;
+  background: $brand-bg-light; // 페이지 배경
+
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  .signup-card {
+    width: 100%;
+    max-width: 680px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+
+    @media (min-width: $md) {
+      padding: 28px 32px;
+    }
+
+    .title {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 800;
+      color: $brand-deep;
+
+      @media (min-width: $md) {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .signup-form {
+      display: grid;
+      grid-template-columns: 1fr; // 모바일 1열
+      gap: 14px;
+
+      @media (min-width: $md) {
+        // 태블릿부터 2열 그리드로
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 20px;
+      }
+
+      .field {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+
+        label {
+          font-size: 13px;
+          color: $muted;
+        }
+
+        input {
+          height: 42px;
+          padding: 0 12px;
+          border: 1px solid $line;
+          border-radius: 10px;
+          outline: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+          font-size: 14px;
+          background: #fff;
+
+          &:focus {
+            border-color: rgba($brand, 0.7);
+            box-shadow: 0 0 0 3px rgba($brand, 0.15);
+          }
+
+          &:disabled {
+            background: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+          }
+
+          &::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+          }
+        }
+
+        /* 이메일/코드 입력행: 입력 + 버튼 인라인 */
+        &.field-email,
+        &.field-code {
+          .email-row,
+          .code-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+
+            @media (min-width: $sm) {
+              gap: 10px;
+            }
+
+            .btn {
+              height: 42px;
+              padding: 0 12px;
+            }
+          }
+        }
+      }
+
+      /* 2열 레이아웃에서 단일 폭이 필요한 요소는 span 2 */
+      .field-email,
+      .field-code,
+      .verified,
+      .actions {
+        @media (min-width: $md) {
+          grid-column: 1 / span 2;
+        }
+      }
+
+      .verified {
+        margin: 4px 0 0;
+        color: #16a34a;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .actions {
+        margin-top: 4px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      /* 버튼 */
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-weight: 700;
+        height: 44px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+        &.secondary {
+          background: #f3f4f6;
+          color: #111827;
+          &:hover {
+            background: #e5e7eb;
+          }
+        }
+
+        &.primary {
+          background: $brand;
+          color: #fff;
+          &:hover {
+            background: $brand-deep;
+          }
+        }
+
+        &.submit {
+          min-width: 140px;
+          background: $brand;
+          color: #fff;
+          &:hover {
+            background: $brand-deep;
+          }
+          &:disabled {
+            background: #dbb653;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+}
+
+// =============회원가입 end =========== //
+
+/* ===== 로그인 페이지 ===== */
+$brand: #baa56a; // 네 팔레트 기준
+$brand-deep: #dbb653;
+$brand-bg-light: #fffaec;
+$muted: #807b6b;
+$line: #e5e7eb;
+
+$sm: 560px;
+$md: 768px;
+
+.login-page {
+  min-height: 100vh;
+  background: $brand-bg-light;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  .login-card {
+    width: 100%;
+    max-width: 560px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+
+    @media (min-width: $md) {
+      padding: 28px 32px;
+    }
+
+    .title {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 800;
+      color: $brand-deep;
+
+      @media (min-width: $md) {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .login-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+
+      .field {
+        display: grid;
+        gap: 8px;
+
+        label {
+          font-size: 13px;
+          color: $muted;
+        }
+
+        input {
+          height: 44px;
+          padding: 0 12px;
+          border: 1px solid $line;
+          border-radius: 10px;
+          outline: none;
+          font-size: 14px;
+          background: #fff;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+          &:focus {
+            border-color: rgba($brand, 0.7);
+            box-shadow: 0 0 0 3px rgba($brand, 0.15);
+          }
+
+          &::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+          }
+        }
+      }
+
+      .error {
+        margin: 2px 0 0;
+        color: #dc2626;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .actions {
+        margin-top: 6px;
+        display: flex;
+        justify-content: flex-end;
+
+        .btn.submit {
+          min-width: 120px;
+          height: 44px;
+          border: 1px solid transparent;
+          border-radius: 10px;
+          font-weight: 700;
+          cursor: pointer;
+          background: $brand;
+          color: #fff;
+          transition: background 0.15s ease, box-shadow 0.15s ease;
+
+          &:hover {
+            background: $brand-deep;
+          }
+          &:disabled {
+            background: #dbb653;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    .meta {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      color: #374151;
+
+      .link {
+        color: $brand-deep;
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+/* ---- 로그인 페이지 끝 ---------*/
+
+/* ===== 상품 상세 페이지 ===== */
+$brand: #baa56a;
+$brand-deep: #dbb653;
+$brand-bg-light: #fffaec;
+$muted: #6b7280;
+$line: #e5e7eb;
+$ink: #111827;
+
+$sm: 560px;
+$md: 768px;
+
+.product-page {
+  padding: 24px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  &.loading,
+  &.empty {
+    min-height: 50vh;
+    display: grid;
+    place-items: center;
+    color: $muted;
+  }
+
+  .product-hero {
+    display: grid;
+    grid-template-columns: 1fr; // 모바일 1열
+    gap: 20px;
+
+    @media (min-width: $md) {
+      grid-template-columns: 1fr 1fr; // 태블릿부터 2열
+      gap: 32px;
+      align-items: start;
+    }
+  }
+
+  .product-media {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 14px;
+    //box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    padding: 8px;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1 / 1; // 정사각 비율
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+  }
+
+  .product-info {
+    .title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: $ink;
+
+      @media (min-width: $md) {
+        font-size: 24px;
+      }
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+
+      .price {
+        font-size: 22px;
+        font-weight: 900;
+        color: #10b981;
+      }
+      .state {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+      }
+    }
+
+    .meta {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+
+      @media (min-width: $sm) {
+        grid-template-columns: 1fr 1fr; // 화면 넓어지면 2열로
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 1px solid $line;
+        border-radius: 10px;
+        background: #fff;
+
+        strong {
+          color: $muted;
+          font-size: 13px;
+        }
+        span {
+          color: $ink;
+          font-weight: 600;
+        }
+
+        .seller-link {
+          margin: 0;
+          padding: 0;
+          border: none;
+          background: none;
+          color: #374943;
+          text-align-last: left;
+          font-weight: 700;
+          cursor: pointer;
+
+          &:hover {
+            color: #10b981;
+          }
+        }
+      }
+    }
+
+    .desc {
+      margin-top: 6px;
+
+      strong {
+        display: block;
+        color: $muted;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      p {
+        padding: 12px;
+        border: 1px solid $line;
+        border-radius: 10px;
+        background: #fff;
+        line-height: 1.6;
+        color: #374151;
+        white-space: pre-wrap;
+      }
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      .btn {
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 10px;
+        font-weight: 800;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+        &.outline {
+          background: #fff;
+          color: $ink;
+          border-color: $line;
+
+          &:hover {
+            border-color: rgba($ink, 0.2);
+            box-shadow: 0 0 0 3px rgba($ink, 0.06);
+          }
+        }
+
+        &.primary {
+          background: $brand;
+          color: #fff;
+
+          &:hover {
+            background: $brand-deep;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ===== ListPage 전용 보강 ===== */
+.list-page {
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .result-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      .result-mode {
+        color: #555;
+      }
+    }
+
+    .vision-badge {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 4px;
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      .vision-thumb {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+      }
+    }
+  }
+
+  .keyword-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    .chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+  }
+
+  .empty-state {
+    padding: 40px 12px;
+    text-align: center;
+    color: #6b7280;
+    border: 1px dashed #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  /* 리스트 페이지에서는 판매자 표시 보이도록 */
+  .item-seller {
+    display: none;
+    color: #333;
+
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* 마이페이지 */
+
+.mypage {
+  padding: 2rem 2rem;
+  height: 100vh;
+  background: #fffaec; // 브랜드 라이트 배경이랑 톤 맞춤
+
+  .mypage-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .mypage-header {
+    margin-bottom: 16px;
+
+    .title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: $ink;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: $muted;
+    }
+
+    @media (min-width: $md) {
+      margin-bottom: 20px;
+      .title {
+        font-size: 24px;
+      }
+    }
+  }
+
+  /* 레이아웃: 모바일 1열 → 태블릿부터 좌 탭 / 우 패널 2열 */
+  .mypage-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    @media (min-width: $md) {
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+  }
+
+  /* 탭 영역: 모바일은 가로 바, 태블릿 이상은 세로 리스트 */
+  .tabs {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 12px;
+    padding: 8px;
+
+    @media (min-width: $md) {
+      grid-auto-flow: row;
+      align-content: start;
+      position: sticky;
+      top: 12px; /* 헤더 밑에 고정 느낌 */
+    }
+
+    .tab {
+      border: 1px solid transparent;
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+      &:hover {
+        background: #f3f4f6;
+      }
+
+      &.is-active,
+      &[aria-selected='true'] {
+        background: $brand;
+        color: #fff;
+        border-color: $brand;
+        box-shadow: 0 0 0 3px rgba($brand, 0.15);
+      }
+    }
+  }
+
+  /* 콘텐츠 패널 */
+  .panel {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 12px;
+    padding: 16px;
+
+    @media (min-width: $md) {
+      padding: 20px;
+    }
+
+    /* 패널 내부에 테이블/리스트/폼이 들어오는 경우 여백 보강 */
+    > * + * {
+      margin-top: 12px;
+    }
+
+    /* 카드/폼 공통 톤(옵션) */
+    .card {
+      background: #fff;
+      border: 1px solid $line;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    /* 입력/버튼 통일감(옵션) */
+    input,
+    select,
+    textarea {
+      width: 96%;
+      margin: 6px 0;
+      border: 1px solid $line;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+      &:focus {
+        border-color: rgba($brand, 0.7);
+        box-shadow: 0 0 0 3px rgba($brand, 0.15);
+      }
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+      &.primary {
+        background: $brand;
+        color: #fff;
+        &:hover {
+          background: $brand-deep;
+        }
+      }
+      &.outline {
+        background: #fff;
+        color: $ink;
+        border-color: $line;
+        &:hover {
+          border-color: rgba($ink, 0.2);
+          box-shadow: 0 0 0 3px rgba($ink, 0.06);
+        }
+      }
+    }
+  }
+}
+
+/* ===== 등록 페이지 (반응형) ===== */
+.registration-page {
+  padding: 24px 16px;
+  background: $brand-bg-light;
+
+  .reg-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .reg-header {
+    margin-bottom: 16px;
+
+    .title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: $ink;
+    }
+    .need-login {
+      margin: 6px 0 0;
+      color: #d00;
+      font-size: 14px;
+    }
+
+    @media (min-width: $md) {
+      margin-bottom: 20px;
+      .title {
+        font-size: 24px;
+      }
+    }
+  }
+
+  /* 모바일 1열 → 태블릿 이상 2열 (이미지 업로드 필드는 2칸 차지) */
+  .reg-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    @media (min-width: $md) {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+
+      label {
+        font-size: 13px;
+        color: $muted;
+        font-weight: 600;
+      }
+      .categories {
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      input[type='text'],
+      input[type='number'] {
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid $line;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        background: #fff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:focus {
+          border-color: rgba($brand, 0.7);
+          box-shadow: 0 0 0 3px rgba($brand, 0.15);
+        }
+
+        &::placeholder {
+          color: #9ca3af;
+          opacity: 1;
+        }
+      }
+
+      /* 파일 필드는 넓게 */
+      &.file-field {
+        @media (min-width: $md) {
+          grid-column: 1 / span 2;
+        }
+
+        .preview {
+          margin-top: 8px;
+
+          .hint {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+          }
+          img {
+            height: 180px;
+            width: auto;
+            border-radius: 10px;
+            border: 1px solid $line;
+            display: block;
+          }
+
+          @media (min-width: $md) {
+            img {
+              height: 220px;
+            }
+          }
+        }
+      }
+    }
+
+    .actions {
+      @media (min-width: $md) {
+        grid-column: 1 / span 2;
+      }
+
+      .btn_wide {
+        min-width: 100%;
+      }
+    }
+  }
+
+  .message {
+    margin-top: 12px;
+    color: #374151;
+  }
+
+  .result.card {
+    margin-top: 16px;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 12px;
+    padding: 14px;
+
+    .title-sm {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: $brand;
+    }
+    .keywords {
+      margin-top: 8px;
+      .text {
+        white-space: pre-wrap;
+      }
+    }
+  }
+}
